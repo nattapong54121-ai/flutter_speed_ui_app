@@ -1,127 +1,120 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_speed_ui_app/view/d02_page_ui.dart'; // import เพื่อกลับไปหน้า Login
-import 'package:flutter_speed_ui_app/view/d05_page_ui.dart';
 
-class D04PageUI extends StatelessWidget {
-  const D04PageUI({super.key});
+class D04PageUi extends StatelessWidget {
+  const D04PageUi({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: Container(
-          margin: const EdgeInsets.only(left: 10),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.shade200),
-            borderRadius: BorderRadius.circular(10),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 25),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildStatusBar(),
+              const SizedBox(height: 10),
+              _buildBackButton(context),
+              const SizedBox(height: 30),
+              const Text("Forgot Password?",
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 15),
+              const Text(
+                  "Don't worry! It occurs. Please enter the email address linked with your account.",
+                  style: TextStyle(
+                      color: Color(0xFF6A707C), fontSize: 16, height: 1.5)),
+              const SizedBox(height: 40),
+              _buildTextField("Enter your email"),
+              const SizedBox(height: 30),
+              _buildMainButton(
+                  "Send Code", () => Navigator.pushNamed(context, '/d05')),
+              const Spacer(),
+              _buildFooter(context, "Remember Password? ", "Login",
+                  () => Navigator.pushNamed(context, '/d02')),
+            ],
           ),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black, size: 20),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "Forgot Password?",
-              style: TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1E232C),
-              ),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              "Don't worry! It occurs. Please enter the email address linked with your account.",
-              style: TextStyle(
-                fontSize: 16,
-                color: Color(0xFF8391A1),
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 30),
-
-            // ช่องกรอก Email
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Enter your email",
-                hintStyle: TextStyle(color: Colors.grey.shade500),
-                filled: true,
-                fillColor: const Color(0xFFF7F8F9),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.grey.shade300),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: Color(0xFFE8ECF4)),
-                ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              ),
-            ),
-
-            const SizedBox(height: 30),
-
-            // ปุ่ม Send Code
-            SizedBox(
-              width: double.infinity,
-              height: 55,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E232C),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                ),
-                onPressed: () {
-                  // ไปหน้า OTP (D05)
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const D05PageUI()),
-                  );
-                },
-                child: const Text(
-                  "Send Code",
-                  style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-
-            const Spacer(),
-
-            // ลิงก์กลับไป Login
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text("Remember Password? ", style: TextStyle(color: Color(0xFF1E232C))),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => const D02PageUI()),
-                    );
-                  },
-                  child: const Text(
-                    "Login",
-                    style: TextStyle(
-                      color: Color(0xFF35C2C1), // สีเขียว Teal
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-          ],
         ),
       ),
     );
   }
+
+  Widget _buildStatusBar() => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text("09:41",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            Row(children: const [
+              Icon(Icons.signal_cellular_alt, size: 18),
+              SizedBox(width: 4),
+              Icon(Icons.wifi, size: 18),
+              SizedBox(width: 4),
+              Icon(Icons.battery_full, size: 18)
+            ]),
+          ],
+        ),
+      );
+
+  Widget _buildBackButton(BuildContext context) => Container(
+        decoration: BoxDecoration(
+            border: Border.all(color: const Color(0xFFE8ECF4)),
+            borderRadius: BorderRadius.circular(12)),
+        child: IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back_ios_new, size: 20)),
+      );
+
+  Widget _buildTextField(String hint) => TextField(
+        decoration: InputDecoration(
+          hintText: hint,
+          filled: true,
+          fillColor: const Color(0xFFF7F8F9),
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFE8ECF4))),
+          enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Color(0xFFE8ECF4))),
+        ),
+      );
+
+  Widget _buildMainButton(String text, VoidCallback onPress) => SizedBox(
+        width: double.infinity,
+        height: 55,
+        child: ElevatedButton(
+            onPressed: onPress,
+            style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF1E232C),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8))),
+            child: Text(text,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold))),
+      );
+
+  Widget _buildFooter(
+          BuildContext context, String text, String link, VoidCallback onTap) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: Center(
+          child: GestureDetector(
+              onTap: onTap,
+              child: RichText(
+                  text: TextSpan(
+                      text: text,
+                      style: const TextStyle(
+                          color: Color(0xFF1E232C), fontSize: 15),
+                      children: [
+                    TextSpan(
+                        text: link,
+                        style: const TextStyle(
+                            color: Color(0xFF35C2C1),
+                            fontWeight: FontWeight.bold))
+                  ]))),
+        ),
+      );
 }

@@ -1,194 +1,170 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_speed_ui_app/view/e03_page_ui.dart';
-import 'package:flutter_speed_ui_app/view/e04_page_ui.dart';
 
-class E02PageUI extends StatefulWidget {
-  const E02PageUI({super.key});
+class E02PageUi extends StatefulWidget {
+  const E02PageUi({super.key});
 
   @override
-  State<E02PageUI> createState() => _E02PageUIState();
+  State<E02PageUi> createState() => _E02PageUiState();
 }
 
-class _E02PageUIState extends State<E02PageUI> {
-  bool _obscureText = true;
-
+class _E02PageUiState extends State<E02PageUi> {
   @override
   Widget build(BuildContext context) {
+    double sw = MediaQuery.of(context).size.width;
+    double sh = MediaQuery.of(context).size.height;
+
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Stack(
-              children: [
-                SizedBox(
-                  height: 300,
-                  width: double.infinity,
-                  child: Image.asset(
-                    'assets/images/img7.png',
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                Positioned(
-                  top: 50,
-                  left: 20,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white.withOpacity(0.5),
-                    child: IconButton(
-                      icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 20),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            _buildHeaderImage(sh, sw),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: EdgeInsets.symmetric(horizontal: sw * 0.08),
               child: Column(
                 children: [
                   const SizedBox(height: 20),
-                  const Text(
-                    "Welcome back",
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const Text(
-                    "Login to your account",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey,
-                    ),
-                  ),
+                  Text("Welcome back",
+                      style: TextStyle(
+                          fontSize: sw * 0.08,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: 'Poppins')),
+                  const Text("Login to your account",
+                      style:
+                          TextStyle(color: Colors.grey, fontFamily: 'Poppins')),
                   const SizedBox(height: 30),
-                  TextField(
-                    decoration: InputDecoration(
-                      hintText: "Enter email or phone",
-                      hintStyle: const TextStyle(color: Colors.grey),
-                      contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: const BorderSide(color: Colors.grey),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: const BorderSide(color: Colors.grey),
-                      ),
-                    ),
-                  ),
+                  _buildInput("Enter email or phone"),
                   const SizedBox(height: 15),
-                  TextField(
-                    obscureText: _obscureText,
-                    decoration: InputDecoration(
-                      hintText: "Password",
-                      hintStyle: const TextStyle(color: Colors.grey),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscureText ? Icons.visibility_off : Icons.visibility,
-                          color: Colors.grey,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _obscureText = !_obscureText;
-                          });
-                        },
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: const BorderSide(color: Colors.grey),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(30),
-                        borderSide: const BorderSide(color: Colors.grey),
-                      ),
-                    ),
-                  ),
+                  _buildInput("Password", isPass: true),
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const E04PageUI()),
-                        );
-                      },
-                      child: const Text(
-                        "Forgot Password ?",
-                        style: TextStyle(color: Color(0xFFFF9800), fontWeight: FontWeight.bold),
-                      ),
+                      onPressed: () => Navigator.pushNamed(context, '/e04'),
+                      child: const Text("Forgot Password ?",
+                          style: TextStyle(
+                              color: Color(0xFFFF9933),
+                              fontWeight: FontWeight.bold)),
                     ),
                   ),
                   const SizedBox(height: 10),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 55,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF9800),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                      ),
-                      onPressed: () {},
-                      child: const Text(
-                        "Log In",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-                  const Row(
-                    children: [
-                      Expanded(child: Divider()),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Text("OR", style: TextStyle(fontWeight: FontWeight.bold)),
-                      ),
-                      Expanded(child: Divider()),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
+                  _buildMainButton("Log In", () {}, sw),
+                  const SizedBox(height: 25),
+                  _buildDivider(sw),
+                  const SizedBox(height: 25),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Image.asset('assets/icon/google.png', width: 40),
-                      const SizedBox(width: 20),
-                      Image.asset('assets/icon/facebook1.png', width: 40),
-                      const SizedBox(width: 20),
-                      Image.asset('assets/icon/apple.png', width: 40),
+                      _socialIcon('assets/images/google.png', sw),
+                      SizedBox(width: sw * 0.08),
+                      _socialIcon('assets/images/facebook2.png', sw),
+                      SizedBox(width: sw * 0.08),
+                      _socialIcon('assets/images/apple.png', sw),
                     ],
                   ),
+                  const SizedBox(height: 40),
+                  _buildFooterLink("Don't have an Account? ", "Create Account",
+                      () {
+                    Navigator.pushNamed(context, '/e03');
+                  }, sw),
                   const SizedBox(height: 30),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text("Don't have an Account? "),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => const E03PageUI()),
-                          );
-                        },
-                        child: const Text(
-                          "Create Account",
-                          style: TextStyle(
-                            color: Color(0xFFFF9800),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeaderImage(double sh, double sw) {
+    return Container(
+      height: sh * 0.38,
+      width: sw,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage('assets/images/img4.png'),
+          fit: BoxFit.cover,
+          alignment: Alignment.bottomCenter,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInput(String hint, {bool isPass = false}) {
+    return TextField(
+      obscureText: isPass,
+      decoration: InputDecoration(
+        hintText: hint,
+        suffixIcon: isPass
+            ? const Icon(Icons.visibility_off_outlined, color: Colors.grey)
+            : null,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: BorderSide(color: Colors.grey[300]!)),
+        focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: Color(0xFFFF9933), width: 2)),
+      ),
+    );
+  }
+
+  Widget _buildMainButton(String text, VoidCallback onTap, double sw) {
+    return Container(
+      width: double.infinity,
+      height: 55,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        gradient: const LinearGradient(
+            colors: [Color(0xFFFFCC33), Color(0xFFFF9933)]),
+      ),
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.transparent,
+            shadowColor: Colors.transparent),
+        child: Text(text,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold)),
+      ),
+    );
+  }
+
+  Widget _buildDivider(double sw) {
+    return Row(
+      children: [
+        const Expanded(child: Divider()),
+        Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text("OR", style: TextStyle(color: Colors.grey[400]))),
+        const Expanded(child: Divider()),
+      ],
+    );
+  }
+
+  Widget _socialIcon(String path, double sw) {
+    return Image.asset(path,
+        width: sw * 0.09,
+        errorBuilder: (c, e, s) => Icon(Icons.error, size: sw * 0.09));
+  }
+
+  Widget _buildFooterLink(
+      String pre, String link, VoidCallback onTap, double sw) {
+    return GestureDetector(
+      onTap: onTap,
+      child: RichText(
+        text: TextSpan(
+          style: TextStyle(
+              color: Colors.black, fontSize: sw * 0.038, fontFamily: 'Poppins'),
+          children: [
+            TextSpan(text: pre),
+            TextSpan(
+                text: link,
+                style: const TextStyle(
+                    color: Color(0xFFFF9933), fontWeight: FontWeight.bold)),
           ],
         ),
       ),

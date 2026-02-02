@@ -1,216 +1,167 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_speed_ui_app/view/c03_page_ui.dart';
 
-class C02PageUI extends StatelessWidget {
-  const C02PageUI({super.key});
+class C02PageUi extends StatefulWidget {
+  const C02PageUi({super.key});
 
+  @override
+  State<C02PageUi> createState() => _C02PageUiState();
+}
+
+class _C02PageUiState extends State<C02PageUi> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // 1. โลโก้ตัว H สีเขียวในกรอบ
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: const Color(0xFF00C853), width: 2),
-                    borderRadius: BorderRadius.circular(15),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back_ios_new,
+                        size: 20, color: Colors.black),
+                    onPressed: () => Navigator.pop(context),
                   ),
-                  child: const Center(
-                    child: Text(
-                      "H",
-                      style: TextStyle(
-                        fontSize: 35,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF00C853),
-                        height: 1.0,
-                      ),
-                    ),
-                  ),
-                ),
-                
-                const SizedBox(height: 30),
-
-                // 2. หัวข้อ Sign in your account
-                const Text(
-                  "Sign in your account",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
-                
-                const SizedBox(height: 40),
-
-                // 3. ช่องกรอก Email
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text("Email", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 10),
-                    TextField(
-                      decoration: InputDecoration(
-                        hintText: "ex: jon.smith@email.com",
-                        hintStyle: TextStyle(color: Colors.grey.shade400),
-                        filled: true,
-                        fillColor: Colors.grey.shade50,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-                      ),
-                    ),
-                  ],
-                ),
-                
-                const SizedBox(height: 20),
-
-                // 4. ช่องกรอก Password
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text("Password", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 10),
-                    TextField(
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        hintText: "•••••••••",
-                        hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 20, letterSpacing: 2),
-                        filled: true,
-                        fillColor: Colors.grey.shade50,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 40),
-
-                // 5. ปุ่ม SIGN IN
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00C853), // สีเขียวสด
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      elevation: 3,
-                    ),
-                    onPressed: () {
-                      // Login Logic
-                    },
-                    child: const Text(
-                      "SIGN IN",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                // 6. or sign in with
-                const Text(
-                  "or sign in with",
-                  style: TextStyle(color: Colors.grey),
-                ),
-
-                const SizedBox(height: 20),
-
-                // 7. ปุ่ม Social (Google, FB, Twitter)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _buildSocialButton('assets/icon/google.png'),
-                    const SizedBox(width: 15),
-                    _buildSocialButton('assets/icon/facebook1.png'),
-                    const SizedBox(width: 15),
-                    _buildSocialButton('assets/icon/twitter.png'),
-                  ],
-                ),
-
-                const SizedBox(height: 30),
-
-                // 8. Don't have an account? SIGN UP
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "Don't have an account? ",
-                      style: TextStyle(color: Colors.grey),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const C03PageUI()),
-                        );
-                      },
-                      child: const Text(
-                        "SIGN UP",
-                        style: TextStyle(
-                          color: Color(0xFF00C853), // สีเขียว
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                
-                const SizedBox(height: 20),
-              ],
+                  const Text("9:19",
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                  const Spacer(),
+                  const Icon(Icons.signal_cellular_alt, size: 18),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.wifi, size: 18),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.battery_full, size: 18),
+                  const SizedBox(width: 15),
+                ],
+              ),
             ),
-          ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 35),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 20),
+                    Center(
+                      child: Image.asset(
+                        'assets/images/img10.png',
+                        height: 80,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                color: const Color(0xFF00B140), width: 2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Text(" H ",
+                              style: TextStyle(
+                                  fontSize: 30,
+                                  color: Color(0xFF00B140),
+                                  fontWeight: FontWeight.bold)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 40),
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text("Sign in your account",
+                          style: TextStyle(
+                              fontSize: 32, fontWeight: FontWeight.bold)),
+                    ),
+                    const SizedBox(height: 35),
+                    _buildInput("Email", "ex: jon.smith@email.com"),
+                    const SizedBox(height: 20),
+                    _buildInput("Password", "*********", isPass: true),
+                    const SizedBox(height: 40),
+                    ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF00B140),
+                        minimumSize: const Size(double.infinity, 60),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                      ),
+                      child: const Text("SIGN IN",
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                    const SizedBox(height: 30),
+                    const Text("or sign in with",
+                        style: TextStyle(color: Colors.grey, fontSize: 16)),
+                    const SizedBox(height: 30),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _socialBtn('assets/images/google.png'),
+                        const SizedBox(width: 20),
+                        _socialBtn('assets/images/facebook1.png'),
+                        const SizedBox(width: 20),
+                        _socialBtn('assets/images/twitter.png'),
+                      ],
+                    ),
+                    const SizedBox(height: 50),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("Don't have an account? ",
+                            style: TextStyle(color: Colors.grey, fontSize: 16)),
+                        GestureDetector(
+                          onTap: () => Navigator.pushNamed(context, '/c03'),
+                          child: const Text("SIGN UP",
+                              style: TextStyle(
+                                  color: Color(0xFF00B140),
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16)),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  // Widget สร้างปุ่ม Social ในกล่องสี่เหลี่ยมเงาๆ
-  Widget _buildSocialButton(String assetPath) {
-    return Container(
-      width: 60,
-      height: 40,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(5),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.shade200,
-            blurRadius: 5,
-            offset: const Offset(0, 2),
+  Widget _buildInput(String label, String hint, {bool isPass = false}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: const TextStyle(color: Colors.grey, fontSize: 16)),
+        const SizedBox(height: 10),
+        TextField(
+          obscureText: isPass,
+          decoration: InputDecoration(
+            hintText: hint,
+            filled: true,
+            fillColor: const Color(0xFFF8F8F8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none),
           ),
-        ],
-      ),
-      child: Image.asset(assetPath, fit: BoxFit.contain),
+        ),
+      ],
+    );
+  }
+
+  Widget _socialBtn(String img) {
+    return Container(
+      width: 75,
+      height: 55,
+      decoration: BoxDecoration(
+          color: const Color(0xFFF8F8F8),
+          borderRadius: BorderRadius.circular(12)),
+      child: Center(
+          child: Image.asset(img,
+              height: 30, errorBuilder: (c, e, s) => const Icon(Icons.link))),
     );
   }
 }

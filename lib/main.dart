@@ -1,147 +1,87 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import 'package:flutter_speed_ui_app/view/home_ui.dart';
 
+import 'package:flutter_speed_ui_app/view/a01_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/a02_page_ui.dart';
+
+import 'package:flutter_speed_ui_app/view/b01_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/b02_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/b03_page_ui.dart';
+
+import 'package:flutter_speed_ui_app/view/c01_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/c02_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/c03_page_ui.dart';
+
+import 'package:flutter_speed_ui_app/view/d01_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/d02_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/d03_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/d04_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/d05_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/d06_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/d07_page_ui.dart';
+
+import 'package:flutter_speed_ui_app/view/e01_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/e02_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/e03_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/e04_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/e05_page_ui.dart';
+import 'package:flutter_speed_ui_app/view/e06_page_ui.dart';
 
 void main() {
-
-  runApp(const MyApp());
-
+  runApp(const FlutterSpeedUiApp());
 }
 
-
-
-class MyApp extends StatelessWidget {
-
-  const MyApp({super.key});
-
-
-
-
+class FlutterSpeedUiApp extends StatelessWidget {
+  const FlutterSpeedUiApp({super.key});
 
   @override
-
   Widget build(BuildContext context) {
-
     return MaterialApp(
-
-      title: 'Flutter Demo',
-
+      debugShowCheckedModeBanner: false,
+      title: 'Flutter Speed UI',
       theme: ThemeData(
-
-
-
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-
-      ),
-
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-
-    );
-
-  }
-
-}
-
-
-
-class MyHomePage extends StatefulWidget {
-
-  const MyHomePage({super.key, required this.title});
-
-
-
-
-
-  final String title;
-
-
-
-  @override
-
-  State<MyHomePage> createState() => _MyHomePageState();
-
-}
-
-
-
-class _MyHomePageState extends State<MyHomePage> {
-
-  int _counter = 0;
-
-
-
-  void _incrementCounter() {
-
-    setState(() {
-
-      _counter++;
-
-    });
-
-  }
-
-
-
-  @override
-
-  Widget build(BuildContext context) {
-
-
-
-    return Scaffold(
-
-      appBar: AppBar(
-
-
-
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
-
-
-        title: Text(widget.title),
-
-      ),
-
-      body: Center(
-
-
-
-        child: Column(
-
-
-
-          mainAxisAlignment: .center,
-
-          children: [
-
-            const Text('You have pushed the button this many times:'),
-
-            Text(
-
-              '$_counter',
-
-              style: Theme.of(context).textTheme.headlineMedium,
-
-            ),
-
-          ],
-
+        useMaterial3: true,
+        textTheme: GoogleFonts.kanitTextTheme(
+          Theme.of(context).textTheme,
         ),
-
       ),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const HomeUi(),
 
-      floatingActionButton: FloatingActionButton(
+        // Group A
+        '/a01': (context) => const A01PageUi(),
+        '/a02': (context) => const A02PageUi(),
 
-        onPressed: _incrementCounter,
+        // Group B
+        '/b01': (context) => const B01PageUi(),
+        '/b02': (context) => const B02PageUi(),
+        '/b03': (context) => const B03PageUi(),
 
-        tooltip: 'Increment',
+        // Group C
+        '/c01': (context) => const C01PageUi(),
+        '/c02': (context) => const C02PageUi(),
+        '/c03': (context) => const C03PageUi(), // ✅ แก้ตรงนี้
 
-        child: const Icon(Icons.add),
+        // Group D
+        '/d01': (context) => const D01PageUi(),
+        '/d02': (context) => const D02PageUi(),
+        '/d03': (context) => const D03PageUi(),
+        '/d04': (context) => const D04PageUi(),
+        '/d05': (context) => const D05PageUi(),
+        '/d06': (context) => const D06PageUi(),
+        '/d07': (context) => const D07PageUi(),
 
-      ),
-
+        // Group E
+        '/e01': (context) => const E01PageUi(),
+        '/e02': (context) => const E02PageUi(),
+        '/e03': (context) => const E03PageUi(),
+        '/e04': (context) => const E04PageUi(),
+        '/e05': (context) => const E05PageUi(),
+        '/e06': (context) => const E06PageUi(),
+      },
     );
-
   }
-
 }

@@ -1,133 +1,118 @@
 import 'package:flutter/material.dart';
 
-class A02PageUI extends StatelessWidget {
-  const A02PageUI({super.key});
+class A02PageUi extends StatefulWidget {
+  const A02PageUi({super.key});
 
+  @override
+  State<A02PageUi> createState() => _A02PageUiState();
+}
+
+class _A02PageUiState extends State<A02PageUi> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      // ปุ่มย้อนกลับ
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () {
-            Navigator.pop(context); // กดเพื่อย้อนกลับไป A01
-          },
+          onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 30),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 20),
-              const Text(
-                "Welcome Back",
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-              const Text(
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Diam maecenas mi non sed ut odio.",
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey, fontSize: 14),
-              ),
-              const SizedBox(height: 40),
-          
-              // ช่องกรอก Email
-              TextField(
-                decoration: InputDecoration(
-                  hintText: "Username, Email",
-                  filled: true,
-                  fillColor: Colors.grey.shade100,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide.none,
-                  ),
+        child: Column(
+          children: [
+            const SizedBox(height: 20),
+            const Text(
+              "Welcome Back",
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Diam maecenas mi non sed ut odio. Non, justo, sed facilisi.",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey, fontSize: 14),
+            ),
+            const SizedBox(height: 50),
+            _buildInput("Username , Email & Phone Number"),
+            const SizedBox(height: 20),
+            _buildInput("Password"),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () {},
+                child: const Text(
+                  "Forgot Password ?",
+                  style: TextStyle(
+                      color: Colors.black, fontWeight: FontWeight.w600),
                 ),
               ),
-              const SizedBox(height: 20),
-          
-              // ช่องกรอก Password
-              TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  hintText: "Password",
-                  filled: true,
-                  fillColor: Colors.grey.shade100,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFF794F3),
+                minimumSize: const Size(double.infinity, 60),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15)),
+                elevation: 0,
               ),
-              
-              // Forgot Password
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {},
-                  child: const Text(
-                    "Forgot Password?",
-                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-                  ),
-                ),
+              child: const Text(
+                "Sign in",
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold),
               ),
-              
-              const SizedBox(height: 20),
-          
-              // ปุ่ม Sign In (สีชมพู)
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFF8A8C9),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
-                  onPressed: () {},
-                  child: const Text(
-                    "Sign In",
-                    style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-              
-              const SizedBox(height: 30),
-              const Text("Or Sign up With", style: TextStyle(color: Colors.grey)),
-              const SizedBox(height: 20),
-          
-              // Social Icons (Google, FB, Apple)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _buildSocialButton('assets/icon/google.png'),
-                  const SizedBox(width: 20),
-                  _buildSocialButton('assets/icon/facebook1.png'),
-                  const SizedBox(width: 20),
-                  _buildSocialButton('assets/icon/apple.png'),
-                ],
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 40),
+            const Text("Or Sign up With", style: TextStyle(color: Colors.grey)),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _socialIcon('assets/images/google.png'),
+                const SizedBox(width: 20),
+                _socialIcon('assets/images/facebook2.png'),
+                const SizedBox(width: 20),
+                _socialIcon('assets/images/apple.png'),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
 
-  // Widget สร้างปุ่ม Social กลมๆ
-  Widget _buildSocialButton(String assetPath) {
-    return CircleAvatar(
-      radius: 25,
-      backgroundColor: Colors.grey.shade100,
-      child: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Image.asset(assetPath),
+  Widget _buildInput(String hint) {
+    return TextField(
+      decoration: InputDecoration(
+        hintText: hint,
+        filled: true,
+        fillColor: const Color(0xFFF3F3F3),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: BorderSide.none,
+        ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       ),
+    );
+  }
+
+  Widget _socialIcon(String path) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: const Color(0xFFF3F3F3),
+        border: Border.all(color: Colors.white, width: 2),
+      ),
+      child: Image.asset(path, height: 30),
     );
   }
 }

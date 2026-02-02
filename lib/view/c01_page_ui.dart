@@ -1,124 +1,89 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_speed_ui_app/view/c02_page_ui.dart';
 
-class C01PageUI extends StatelessWidget {
-  const C01PageUI({super.key});
+class C01PageUi extends StatefulWidget {
+  const C01PageUi({super.key});
 
+  @override
+  State<C01PageUi> createState() => _C01PageUiState();
+}
+
+class _C01PageUiState extends State<C01PageUi> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-          // 1. ภาพพื้นหลังเต็มจอ (img4.png)
-          SizedBox(
-            width: double.infinity,
-            height: double.infinity,
+          SizedBox.expand(
             child: Image.asset(
-              'assets/images/img4.png',
-              fit: BoxFit.cover, // ขยายภาพให้เต็มจอ
+              'assets/images/img8.png',
+              fit: BoxFit.cover,
+              alignment: const Alignment(0.2, 0),
+              errorBuilder: (context, error, stackTrace) =>
+                  Container(color: Colors.green.shade900),
             ),
           ),
-          
-          // 2. เนื้อหาที่ซ้อนอยู่ด้านบน
           SafeArea(
-            child: Column(
-              children: [
-                const Spacer(flex: 1), // ดันเนื้อหาลงมา
-
-                // --- ส่วนโลโก้ตัว H ---
-                Container(
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(25),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 10,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: const Center(
-                    child: Text(
-                      "H",
-                      style: TextStyle(
-                        fontSize: 70,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF00C853), // สีเขียวสด
-                        height: 1.0, // จัดตำแหน่งตัวอักษรให้อยู่ตรงกลางเป๊ะๆ
-                      ),
-                    ),
-                  ),
-                ),
-                
-                const SizedBox(height: 20),
-
-                // --- ข้อความ HOPE FOR HUMANITY ---
-                const Text(
-                  "HOPE FOR",
-                  style: TextStyle(
-                    fontSize: 24,
-                    color: Colors.white,
-                    letterSpacing: 2.0,
-                    fontWeight: FontWeight.w500,
-                    shadows: [
-                      Shadow(color: Colors.black45, offset: Offset(0, 2), blurRadius: 4),
-                    ],
-                  ),
-                ),
-                const Text(
-                  "HUMANITY",
-                  style: TextStyle(
-                    fontSize: 32,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 2.0,
-                    shadows: [
-                      Shadow(color: Colors.black45, offset: Offset(0, 2), blurRadius: 4),
-                    ],
-                  ),
-                ),
-
-                const Spacer(flex: 2), // ดันข้อความล่างสุดลงไป
-
-                // --- ส่วนปุ่มกดเพื่อเริ่มใช้งาน (Welcome to...) ---
-                GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const C02PageUI()),
-                    );
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 40),
-                    color: Colors.transparent, // ให้พื้นที่คลิกได้กว้างขึ้น
-                    child: const Column(
-                      children: [
-                        Text(
-                          "Welcome to",
-                          style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF004D40), // สีเขียวเข้มมาก
-                          ),
-                        ),
-                        Text(
-                          "hope for humanity",
-                          style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF004D40),
-                          ),
+            child: Center(
+              child: Column(
+                children: [
+                  const Spacer(flex: 45),
+                  Container(
+                    width: 140,
+                    height: 140,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(32),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.08),
+                          blurRadius: 15,
+                          offset: const Offset(0, 8),
                         ),
                       ],
                     ),
+                    child: Center(
+                      child: Image.asset('assets/images/img10.png',
+                          width: 90, height: 90),
+                    ),
                   ),
-                ),
-
-                const SizedBox(height: 40), // เว้นระยะขอบล่าง
-              ],
+                  const SizedBox(height: 20),
+                  const Text("HOPE FOR",
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 38,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5)),
+                  const Text("HUMANITY",
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 38,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.5,
+                          height: 0.8)),
+                  const Spacer(flex: 30),
+                  GestureDetector(
+                    onTap: () => Navigator.pushNamed(context, '/c02'),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 40),
+                      child: Column(
+                        children: const [
+                          Text("Welcome to",
+                              style: TextStyle(
+                                  color: Color(0xFF004D20),
+                                  fontSize: 26,
+                                  fontWeight: FontWeight.bold)),
+                          Text("hope for humanity",
+                              style: TextStyle(
+                                  color: Color(0xFF004D20),
+                                  fontSize: 26,
+                                  fontWeight: FontWeight.bold,
+                                  height: 0.9)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],

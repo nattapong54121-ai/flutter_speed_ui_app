@@ -1,59 +1,75 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_speed_ui_app/view/e06_page_ui.dart';
 
-class E05PageUI extends StatelessWidget {
-  const E05PageUI({super.key});
+class E05PageUi extends StatefulWidget {
+  const E05PageUi({super.key});
 
   @override
+  State<E05PageUi> createState() => _E05PageUiState();
+}
+
+class _E05PageUiState extends State<E05PageUi> {
+  @override
   Widget build(BuildContext context) {
+    double sw = MediaQuery.of(context).size.width;
+    double sh = MediaQuery.of(context).size.height;
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.white,
         elevation: 0,
         leading: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: CircleAvatar(
-            backgroundColor: Colors.grey.shade100,
-            child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black, size: 20),
-              onPressed: () => Navigator.pop(context),
+          child: GestureDetector(
+            onTap: () => Navigator.pop(context),
+            child: const CircleAvatar(
+              backgroundColor: Color(0xFFFFF9E5),
+              child: Icon(Icons.arrow_back_ios_new,
+                  size: 18, color: Color(0xFFFFCC33)),
             ),
           ),
         ),
-        title: const Text("OTP Verification", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+        title: const Text(
+          "OTP Verification",
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontFamily: 'Poppins',
+          ),
+        ),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: sw * 0.08),
           child: Column(
             children: [
               const SizedBox(height: 20),
-              // ใช้ Icon แทนรูป Vector เนื่องจากไม่มีไฟล์รูป
-              const Icon(
-                Icons.security_update_good,
-                size: 150,
-                color: Color(0xFFFF9800),
+              Image.asset(
+                'assets/images/img2.png',
+                height: sh * 0.35,
+                fit: BoxFit.contain,
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 40),
               const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
                   "Enter OTP",
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 30,
                     fontWeight: FontWeight.bold,
+                    fontFamily: 'Poppins',
                   ),
                 ),
               ),
               const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "An 4 digit code has been sent to your\nemail",
+                  "An 4 digit code has been sent to your email",
                   style: TextStyle(
-                    fontSize: 14,
                     color: Colors.grey,
+                    fontFamily: 'Poppins',
+                    fontSize: 14,
                   ),
                 ),
               ),
@@ -61,47 +77,33 @@ class E05PageUI extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildOTPBox(),
-                  _buildOTPBox(),
-                  _buildOTPBox(),
-                  _buildOTPBox(),
-                ],
-              ),
-              const SizedBox(height: 20),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text("You should receive the OTP in ", style: TextStyle(color: Colors.grey)),
-                  Text("30 Second", style: TextStyle(color: Color(0xFFFF9800), fontWeight: FontWeight.bold)),
+                  _otpBox(sw),
+                  _otpBox(sw),
+                  _otpBox(sw),
+                  _otpBox(sw),
                 ],
               ),
               const SizedBox(height: 30),
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF9800),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+              RichText(
+                text: const TextSpan(
+                  style: TextStyle(
+                      color: Colors.black, fontSize: 15, fontFamily: 'Poppins'),
+                  children: [
+                    TextSpan(text: "You should receive the OTP in "),
+                    TextSpan(
+                      text: "30 Second",
+                      style: TextStyle(
+                          color: Color(0xFFFF9933),
+                          fontWeight: FontWeight.bold),
                     ),
-                  ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const E06PageUI()),
-                    );
-                  },
-                  child: const Text(
-                    "Verify",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
+                  ],
                 ),
               ),
+              const SizedBox(height: 40),
+              _buildGradientButton("Verify", sw, () {
+                Navigator.pushNamed(context, '/e06');
+              }),
+              const SizedBox(height: 20),
             ],
           ),
         ),
@@ -109,21 +111,61 @@ class E05PageUI extends StatelessWidget {
     );
   }
 
-  Widget _buildOTPBox() {
+  Widget _otpBox(double sw) {
     return Container(
-      width: 60,
+      width: sw * 0.18,
+      height: sw * 0.18,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F3F3),
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: const TextField(
+        textAlign: TextAlign.center,
+        keyboardType: TextInputType.number,
+        maxLength: 1,
+        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        decoration: InputDecoration(
+          counterText: "",
+          border: InputBorder.none,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGradientButton(String text, double sw, VoidCallback onTap) {
+    return Container(
+      width: double.infinity,
       height: 60,
       decoration: BoxDecoration(
-        color: Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(15),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFFCC33), Color(0xFFFF9933)],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFFF9933).withOpacity(0.3),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
-      child: const Center(
-        child: TextField(
-          textAlign: TextAlign.center,
-          keyboardType: TextInputType.number,
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          decoration: InputDecoration(
-            border: InputBorder.none,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            fontFamily: 'Poppins',
           ),
         ),
       ),
